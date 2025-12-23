@@ -16,7 +16,7 @@ StreamServer = function () {
 
   self.uwsApp.ws('/*', {
     maxBackpressure: 16 * 1024 * 1024,
-    maxPayloadLength: 48 * 1024,
+    maxPayloadLength: (+process.env.WEBSOCKETS_PAYLOAD_LENGTH || 48) * 1024,
 
     open(socket) {
       socket.on = function(event, callback) {
@@ -77,7 +77,7 @@ StreamServer = function () {
   WebApp.onListening(() => {
     self.uwsApp.listen(uwsPort, (listenSocket) => {
       if (listenSocket) {
-        console.log(`uWebSockets.js listening to port ${uwsPort}`);
+        console.log(`uWebSockets.js listening to port ${uwsPort}(maxPayloadLength=${process.env.WEBSOCKETS_PAYLOAD_LENGTH || 48})`);
       } else {
         throw new Error(`uWebSockets.js could not listen to port ${uwsPort}!`);
       }
